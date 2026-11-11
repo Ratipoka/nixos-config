@@ -1,0 +1,88 @@
+{ config, lib, ... }:
+let
+  cfg = config.wayland.windowManager.sway.config;
+  mod = cfg.modifier;
+
+  workspaceKeys = [ "u" "i" "o" "p" "y" "6" "7" "8" "9" "0" ];
+  workspaceBindings = lib.mergeAttrsList (
+    lib.imap1 (n: key: {
+      "${mod}+${key}" = "workspace number ${toString n}";
+      "${mod}+Shift+${key}" = "move container to workspace number ${toString n}";
+    }) workspaceKeys
+  );
+in
+{
+  wayland.windowManager.sway = {
+    enable = true;
+    package = null; # sway itself comes from programs.sway in NixOS
+
+    config = {
+      modifier = "Mod4";
+      terminal = "alacritty";
+      menu = "fuzzel";
+      # left/down/up/right default to h/j/k/l
+      focus.wrapping = "yes"; # sway default; Home Manager would set "no"
+
+      window = { titlebar = false; border = 2; };
+      floating = { titlebar = false; border = 2; };
+
+      output."*".bg = "/run/current-system/sw/share/backgrounds/sway/Sway_Wallpaper_Blue_1920x1080.png fill";
+
+      input = {
+        "type:touchpad" = {
+          dwt = "enabled";
+          tap = "enabled";
+          natural_scroll = "enabled";
+        };
+        "type:keyboard".xkb_layout = "fr";
+      };
+
+      bars = [ ]; # waybar is started by programs.waybar below
+
+      keybindings = workspaceBindings // {
+        # Basics
+        "${mod}+Return" = "exec ${cfg.terminal}";
+        "${mod}+d" = "kill";
+        "${mod}+c" = "exec ${cfg.menu}";
+        "${mod}+Shift+c" = "reload";
+        "${mod}+Shift+e" = "exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'";
+
+        # Focus and move
+        "${mod}+${cfg.left}" = "focus left";
+        "${mod}+${cfg.down}" = "focus down";
+        "${mod}+${cfg.up}" = "focus up";
+        "${mod}+${cfg.right}" = "focus right";
+        "${mod}+Shift+${cfg.left}" = "move left";
+        "${mod}+Shift+${cfg.down}" = "move down";
+        "${mod}+Shift+${cfg.up}" = "move up";
+        "${mod}+Shift+${cfg.right}" = "move right";
+
+        # Layout
+        "${mod}+n" = "splitv";
+        "${mod}+comma" = "layout toggle split";
+        "${mod}+semicolon" = "layout tabbed";
+        "${mod}+m" = "split none";
+        "${mod}+e" = "layout toggle split";
+        "${mod}+f" = "fullscreen";
+        "${mod}+space" = "floating toggle";
+        "${mod}+x" = "focus parent";
+        "${mod}+r" = "mode resize";
+
+        # Media keys (--locked: also work on the lock screen)
+        "--locked XF86AudioMute" = "exec pactl set-sink-mute \\@DEFAULT_SINK@ toggle";
+        "--locked XF86AudioLowerVolume" = "exec pactl set-sink-volume \\@DEFAULT_SINK@ -5%";
+        "--locked XF86AudioRaiseVolume" = "exec pactl set-sink-volume \\@DEFAULT_SINK@ +5%";
+        "--locked XF86AudioMicMute" = "exec pactl set-source-mute \\@DEFAULT_SOURCE@ toggle";
+        "--locked XF86MonBrightnessDown" = "exec brightnessctl set 5%-";
+        "--locked XF86MonBrightnessUp" = "exec brightnessctl set 5%+";
+        "Print" = "exec grim";
+      };
+      # The "resize" mode is Home Manager's default, identical to yours.
+    };
+  };
+
+  programs.waybar = {
+    enable = true;
+    systemd.enable = true; # starts and stops waybar with sway
+  };
+}
