@@ -44,6 +44,7 @@ in
         };
 
         select = sharedKeys;
+        normal = sharedKeys;
       };
     };
 
@@ -54,11 +55,11 @@ in
       comment = {
         fg = "#db9020";
         modifiers = [ "bold" ];
-
-        # ...but not documentation comments
-        line.documentation.fg = "#7c9a80";
-        block.documentation.fg = "#7c9a80";
       };
+
+      # ...but not documentation comments
+      "comment.line.documentation.fg" = "#7c9a80";
+      "comment.block.documentation.fg" = "#7c9a80";
     };
   };
 }
