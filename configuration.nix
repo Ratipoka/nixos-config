@@ -48,21 +48,16 @@
     extraGroups = [ "wheel" "networkmanager" ]; # wheel : ‘sudo’
   };
 
-  programs.git. {
-    enable = true;
-    settings = {
-      init.defaultBranch = "main";
-    };
-  };
-  programs.alacritty.enable = true;
+  programs.git.enable = true;
   programs.firefox.enable = true;
   programs.sway = {
     enable = true;
     wrapperFeatures.gtk = true;
   };
-  programs.helix.enable = true;
 
   environment.systemPackages = with pkgs; [
+    alacritty
+    helix
     # for sway
     waybar mako fuzzel slurp wl-clipboard
   ];

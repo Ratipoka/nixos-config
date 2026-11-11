@@ -6,7 +6,7 @@
 
   programs.alacritty = {
       enable = true;
-      theme = "catppuccin_frappe"
+      theme = "catppuccin_frappe";
   };
 
   programs.git = {
@@ -18,4 +18,6 @@
       init.defaultBranch = "main";
     };
   };
+
+  home.stateVersion = "26.05"; # Did you read the comment?
 }  
