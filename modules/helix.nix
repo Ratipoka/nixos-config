@@ -37,14 +37,14 @@ in
           insert = "bar";
         };
       };
-    };
 
-    keys = {
-      insert = {
-        j.k = "normal_mode";
+      keys = {
+        insert = {
+          j.k = "normal_mode";
+        };
+
+        select = sharedKeys;
       };
-
-      select = sharedKeys;
     };
 
     themes.comments_pop = {
