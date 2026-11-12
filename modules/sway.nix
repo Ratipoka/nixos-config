@@ -49,11 +49,11 @@ in
 
             window = {
                 titlebar = false;
-                border = 2;
+                border = 3;
             };
             floating = {
                 titlebar = false;
-                border = 2;
+                border = 3;
             };
 
             output."*".bg =
@@ -112,7 +112,7 @@ in
 
             colors = {
                 focused = {
-                    border = "$lavender";
+                    border = "$blue";
                     background = "$base";
                     text = "$text";
                     indicator = "$rosewater";
