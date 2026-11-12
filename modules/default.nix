@@ -1,7 +1,7 @@
 { ... }:
 {
-  imports = [
-    ./sway.nix
-    ./helix.nix
-  ];
+    imports = [
+        ./sway.nix
+        ./helix.nix
+    ];
 }

@@ -1,23 +1,31 @@
 { config, lib, ... }:
 {
-  imports = [
-    ./modules
-  ];
+    imports = [
+        ./modules
+    ];
 
-  programs.alacritty = {
-      enable = true;
-      theme = "catppuccin_frappe";
-  };
-
-  programs.git = {
-    enable = true;
-    settings = {
-      # TODO :
-      # user.name = "Your Name";
-      # user.email = "you@example.com";
-      init.defaultBranch = "main";
+    programs.alacritty = {
+        enable = true;
+        theme = "catppuccin_frappe";
+        settings.window = {
+            padding = {
+                x = 10;
+                y = 10;
+            };
+            dynamic_padding = true;
+        };
     };
-  };
 
-  home.stateVersion = "26.05"; # Did you read the comment?
-}  
+    programs.git = {
+        enable = true;
+        settings = {
+            # TODO :
+            # user.name = "Your Name";
+            # user.email = "you@example.com";
+            init.defaultBranch = "main";
+        };
+    };
+
+    # don't change this
+    home.stateVersion = "26.05";
+}
