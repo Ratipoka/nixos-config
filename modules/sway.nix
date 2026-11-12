@@ -94,6 +94,8 @@ in
                 "${mod}+Shift+c" = "reload";
                 "${mod}+Shift+e" =
                     "exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'";
+                "${mod}+b" = "exec swaylock";
+                "${mod}+g" = "exec systemctl suspend";
 
                 # Focus and move
                 "${mod}+${cfg.left}" = "focus left";
@@ -156,6 +158,20 @@ in
                     childBorder = "$peach";
                 };
             };
+        };
+    };
+
+    programs.swaylock = {
+        enable = true;
+        settings = {
+            show-failed-attempts = true;
+        };
+    };
+
+    services.swayidle = {
+        enable = true;
+        events = {
+            "before-sleep" = "${pkgs.swaylock}/bin/swaylock -f";
         };
     };
 }
