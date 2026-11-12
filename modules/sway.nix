@@ -26,6 +26,22 @@ let
             "${mod}+Shift+${key}" = "move container to workspace number ${toString n}";
         }) workspaceKeys
     );
+
+    screenshot = pkgs.writeShellApplication {
+        name = "screenshot";
+        runtimeInputs = with pkgs; [
+            slurp
+            grim
+            wl-clipboard
+            coreutils
+        ];
+        text = ''
+            dir="$HOME/Screenshots"
+            mkdir -p "$dir"
+            selection=$(slurp)
+            grim -g "$selection" - | tee "$dir/$(date +%Y-%m-%d_%H-%M-%S).png" | wl-copy
+        '';
+    };
 in
 {
 
@@ -107,7 +123,7 @@ in
                 "--locked XF86AudioMicMute" = "exec pactl set-source-mute \\@DEFAULT_SOURCE@ toggle";
                 "--locked XF86MonBrightnessDown" = "exec brightnessctl set 5%-";
                 "--locked XF86MonBrightnessUp" = "exec brightnessctl set 5%+";
-                "Print" = "exec grim";
+                "${mod}+s" = "exec ${lib.getExe screenshot}";
             };
 
             colors = {
