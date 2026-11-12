@@ -58,6 +58,7 @@
   environment.systemPackages = with pkgs; [
     alacritty
     helix
+    powertop
     # for sway
     waybar mako fuzzel slurp wl-clipboard
   ];
