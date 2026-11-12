@@ -142,11 +142,4 @@ in
             };
         };
     };
-
-    catppuccin.waybar.enable = false;
-
-    programs.waybar = {
-        enable = true;
-        systemd.enable = true; # starts and stops waybar with sway
-    };
 }
