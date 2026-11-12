@@ -1,4 +1,9 @@
-{ config, lib, ... }:
+{
+    pkgs,
+    config,
+    lib,
+    ...
+}:
 let
     cfg = config.wayland.windowManager.sway.config;
     mod = cfg.modifier;
@@ -23,6 +28,14 @@ let
     );
 in
 {
+
+    home.pointerCursor = {
+        name = "Adwaita";
+        package = pkgs.adwaita-icon-theme;
+        size = 24;
+        sway.enable = true;
+    };
+
     wayland.windowManager.sway = {
         enable = true;
         package = null; # sway itself comes from programs.sway in NixOS
@@ -96,8 +109,41 @@ in
                 "--locked XF86MonBrightnessUp" = "exec brightnessctl set 5%+";
                 "Print" = "exec grim";
             };
+
+            colors = {
+                focused = {
+                    border = "$lavender";
+                    background = "$base";
+                    text = "$text";
+                    indicator = "$rosewater";
+                    childBorder = "$lavender";
+                };
+                focusedInactive = {
+                    border = "$overlay0";
+                    background = "$base";
+                    text = "$text";
+                    indicator = "$rosewater";
+                    childBorder = "$overlay0";
+                };
+                unfocused = {
+                    border = "$overlay0";
+                    background = "$base";
+                    text = "$text";
+                    indicator = "$rosewater";
+                    childBorder = "$overlay0";
+                };
+                urgent = {
+                    border = "$peach";
+                    background = "$base";
+                    text = "$peach";
+                    indicator = "$overlay0";
+                    childBorder = "$peach";
+                };
+            };
         };
     };
+
+    catppuccin.waybar.enable = false;
 
     programs.waybar = {
         enable = true;

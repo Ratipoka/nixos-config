@@ -1,12 +1,16 @@
-{ config, lib, ... }:
+{ ... }:
 {
     imports = [
         ./modules
     ];
 
+    catppuccin = {
+        enable = true;
+        flavor = "frappe";
+    };
+
     programs.alacritty = {
         enable = true;
-        theme = "catppuccin_frappe";
         settings.window = {
             padding = {
                 x = 10;

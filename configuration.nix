@@ -72,6 +72,7 @@
         nil
         powertop
         gcc16
+        _7zip-zstd
         # for sway
         waybar
         mako

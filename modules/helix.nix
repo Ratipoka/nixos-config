@@ -24,6 +24,9 @@ let
     };
 in
 {
+    # because of comments_pop
+    catppuccin.helix.enable = false;
+
     programs.helix = {
         enable = true;
         extraPackages = [

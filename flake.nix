@@ -7,6 +7,10 @@
             url = "github:nix-community/home-manager/release-26.05";
             inputs.nixpkgs.follows = "nixpkgs";
         };
+        catppuccin = {
+            url = "github:catppuccin/nix/release-26.05";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
     };
 
     outputs =
@@ -21,7 +25,12 @@
                         home-manager.useGlobalPkgs = true;
                         home-manager.useUserPackages = true;
                         home-manager.backupFileExtension = "backup";
-                        home-manager.users.lice = import ./home.nix;
+                        home-manager.users.lice = {
+                            imports = [
+                                ./home.nix
+                                inputs.catppuccin.homeModules.catppuccin
+                            ];
+                        };
                     }
                 ];
             };
