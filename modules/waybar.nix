@@ -41,7 +41,7 @@
                 min-length = 7;
             };
             network = {
-                format-wifi = "{essid} {icon}";
+                format-wifi = "{essid} {icon} {bandwidthUpBytesCompact} {bandwidthDownBytesCompact}";
                 format-ethernet = "wired";
                 format-disconnected = "󰖪";
                 format-icons = [
