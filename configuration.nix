@@ -72,6 +72,7 @@
         gcc16
         _7zip-zstd
         python314
+        nload # for network speeds
         # for sway
         waybar
         mako

@@ -25,7 +25,7 @@
             ];
 
             "sway/window" = {
-                max-length = 30;
+                max-length = 40;
             };
             clock = {
                 format = "{:%H:%M} ";
@@ -41,9 +41,11 @@
                 min-length = 7;
             };
             network = {
+                interval = 2;
                 format-wifi = "{essid} {icon}";
                 format-ethernet = "wired";
                 format-disconnected = "disconnected 󰖪";
+                format-alt = "󰇚{bandwidthDownBytes:4} 󰕒{bandwidthUpBytes:4}";
                 format-icons = [
                     "󰤯"
                     "󰤟"
@@ -141,6 +143,31 @@
             }
             #battery.warning { color: @peach; }
             #battery.critical { color: @red; }
+
+            #window {
+              color: @sapphire
+            }
+            #clock {
+              color: @sky;
+            }
+            #pulseaudio {
+              color: @teal;
+            }
+            #network {
+              color: @green;
+            }
+            #cpu {
+              color: @yellow;
+            }
+            #memory {
+              color: @peach;
+            }
+            #temperature {
+              color: @red;
+            }
+            #battery {
+              color: @mauve;
+            }
         '';
     };
 }
