@@ -48,7 +48,7 @@ in
     home.pointerCursor = {
         name = "Adwaita";
         package = pkgs.adwaita-icon-theme;
-        size = 24;
+        size = 20;
         sway.enable = true;
     };
 
@@ -60,7 +60,7 @@ in
 
         config = {
             modifier = "Mod4";
-            terminal = "alacritty";
+            terminal = "ghostty";
             menu = "fuzzel";
             focus.wrapping = "yes"; # sway default; Home Manager would set "no"
             defaultWorkspace = "workspace number 1";

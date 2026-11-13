@@ -17,14 +17,10 @@
         flavor = "frappe";
     };
 
-    programs.alacritty = {
+    programs.ghostty = {
         enable = true;
-        settings.window = {
-            padding = {
-                x = 10;
-                y = 10;
-            };
-            dynamic_padding = true;
+        settings = {
+            font-size = 13;
         };
     };
 
