@@ -52,6 +52,8 @@ in
         sway.enable = true;
     };
 
+    xdg.dataFile."wallpapers/wall_rain.png".source = ../wall_rain.png;
+
     wayland.windowManager.sway = {
         enable = true;
         package = null; # sway itself comes from programs.sway in NixOS
@@ -72,8 +74,7 @@ in
                 border = 3;
             };
 
-            output."*".bg =
-                "/run/current-system/sw/share/backgrounds/sway/Sway_Wallpaper_Blue_1920x1080.png fill";
+            output."*".bg = "${config.xdg.dataHome}/wallpapers/wall_rain.png fill";
 
             input = {
                 "type:touchpad" = {

@@ -43,7 +43,7 @@
             network = {
                 format-wifi = "{essid} {icon}";
                 format-ethernet = "wired";
-                format-disconnected = "󰖪";
+                format-disconnected = "disconnected 󰖪";
                 format-icons = [
                     "󰤯"
                     "󰤟"

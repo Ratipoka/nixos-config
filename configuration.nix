@@ -3,8 +3,6 @@
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
 {
-    config,
-    lib,
     pkgs,
     ...
 }:
@@ -73,10 +71,13 @@
         powertop
         gcc16
         _7zip-zstd
+        python314
         # for sway
         waybar
         mako
+        libnotify
         fuzzel
+        papirus-icon-theme
         slurp
         wl-clipboard
     ];

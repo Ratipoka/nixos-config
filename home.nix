@@ -30,6 +30,10 @@
         };
     };
 
+    programs.fuzzel.enable = true;
+
+    services.mako.enable = true;
+
     # don't change this
     home.stateVersion = "26.05";
 }
