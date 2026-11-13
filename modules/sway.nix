@@ -62,8 +62,8 @@ in
             modifier = "Mod4";
             terminal = "alacritty";
             menu = "fuzzel";
-            # left/down/up/right default to h/j/k/l
             focus.wrapping = "yes"; # sway default; Home Manager would set "no"
+            defaultWorkspace = "workspace number 1";
 
             window = {
                 titlebar = false;
