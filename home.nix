@@ -10,7 +10,6 @@
         nload # for network speeds
         bluetuith # bluetooth
         python314
-        kdePackages.okular # pdf
     ];
 
     catppuccin = {
@@ -40,8 +39,16 @@
     };
 
     programs.fuzzel.enable = true;
+    programs.zathura.enable = true;
+    catppuccin.zathura.enable = false;
 
     services.mako.enable = true;
+
+    # Defaults
+    xdg.mimeApps = {
+        enable = true;
+        defaultApplications."application/pdf" = "org.pwmt.zathura.desktop";
+    };
 
     # don't change this
     home.stateVersion = "26.05";
