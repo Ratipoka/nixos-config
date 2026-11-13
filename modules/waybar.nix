@@ -7,7 +7,6 @@
         settings.mainBar = {
             layer = "top";
             position = "top";
-            height = 28;
 
             modules-left = [
                 "sway/workspaces"
@@ -103,7 +102,7 @@
         style = ''
             * {
               font-family: "JetBrainsMono Nerd Font";
-              font-size: 13px;
+              font-size: 12px;
             }
 
             window#waybar {
@@ -114,12 +113,13 @@
             #workspaces {
               margin-left: 7px;
               margin-right: 7px;
+              margin-bottom: 3px;
             }
             #workspaces button {
               min-width: 0;
-              padding: 0 6px;
+              padding: 2 6px;
               border: none;
-              border-radius: 2;
+              border-radius: 4;
               box-shadow: none;
               text-shadow: none;
               background: @base;
@@ -163,7 +163,7 @@
               color: @peach;
             }
             #temperature {
-              color: @red;
+              color: @maroon;
             }
             #battery {
               color: @mauve;
