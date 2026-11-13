@@ -82,7 +82,11 @@ in
                     tap = "enabled";
                     natural_scroll = "enabled";
                 };
-                "type:keyboard".xkb_layout = "fr";
+                "type:keyboard" = {
+                    xkb_layout = "fr";
+                    repeat_delay = "250";
+                    repeat_rate = "30";
+                };
             };
 
             bars = [ ]; # waybar is started by programs.waybar below
