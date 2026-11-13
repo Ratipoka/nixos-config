@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 {
     imports = [
         ./modules
@@ -39,16 +39,53 @@
     };
 
     programs.fuzzel.enable = true;
+
     programs.zathura.enable = true;
     catppuccin.zathura.enable = false;
+
+    programs.swayimg = {
+        enable = true;
+        settings = {
+            list.all = "yes";
+            "keys.viewer" = {
+                h = "next_file";
+                l = "prev_file";
+            };
+        };
+    };
 
     services.mako.enable = true;
 
     # Defaults
     xdg.mimeApps = {
         enable = true;
-        defaultApplications."application/pdf" = "org.pwmt.zathura.desktop";
+        defaultApplications =
+            lib.genAttrs [
+                "image/png"
+                "image/jpeg"
+                "image/gif"
+                "image/webp"
+                "image/avif"
+                "image/heif"
+                "image/jxl"
+                "image/bmp"
+                "image/tiff"
+                "image/svg+xml"
+            ] (_: "swayimg.desktop")
+            // lib.genAttrs [
+                "text/html"
+                "x-scheme-handler/http"
+                "x-scheme-handler/https"
+                "x-scheme-handler/about"
+                "x-scheme-handler/unknown"
+            ] (_: "firefox.desktop")
+            // {
+                "application/pdf" = "org.pwmt.zathura.desktop";
+            };
     };
+
+    # env
+    home.sessionVariables.BROWSER = "firefox";
 
     # don't change this
     home.stateVersion = "26.05";
