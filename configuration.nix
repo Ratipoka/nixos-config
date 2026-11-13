@@ -71,9 +71,6 @@
         powertop
         gcc16
         _7zip-zstd
-        python314
-        nload # for network speeds
-        bluetuith # bluetooth
         # for sway
         waybar
         mako

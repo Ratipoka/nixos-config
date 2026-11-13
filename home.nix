@@ -1,7 +1,15 @@
-{ ... }:
+{ pkgs, ... }:
 {
     imports = [
         ./modules
+    ];
+
+    home.packages = with pkgs; [
+        ripgrep
+        fd
+        nload # for network speeds
+        bluetuith # bluetooth
+        python314
     ];
 
     catppuccin = {
