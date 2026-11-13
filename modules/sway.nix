@@ -74,7 +74,7 @@ in
                 border = 3;
             };
 
-            output."*".bg = "${config.xdg.dataHome}/wallpapers/wall_rain.png fill";
+            output."*".bg = "${config.xdg.dataHome}/wallpapers/wall_rain.png stretch";
 
             input = {
                 "type:touchpad" = {
