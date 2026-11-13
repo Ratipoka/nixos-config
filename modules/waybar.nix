@@ -11,33 +11,24 @@
             modules-left = [
                 "sway/workspaces"
                 "sway/mode"
+                "bluetooth"
+                "network"
                 "sway/window"
             ];
             modules-center = [ "clock" ];
             modules-right = [
                 "pulseaudio"
-                "network"
                 "cpu"
                 "memory"
                 "temperature"
                 "battery"
             ];
 
-            "sway/window" = {
-                max-length = 40;
-            };
-            clock = {
-                format = "{:%H:%M} ";
-            };
-            pulseaudio = {
-                format = "{volume}% {icon}";
-                format-muted = "{volume}% 󰸈";
-                format-icons = [
-                    ""
-                    ""
-                ];
-                align = 1;
-                min-length = 7;
+            bluetooth = {
+                interval = 2;
+                format = "{device_alias} 󰂯";
+                format-off = "󰂲";
+                format-on = "󰂯";
             };
             network = {
                 interval = 2;
@@ -55,6 +46,24 @@
                 align = 1;
                 min-length = 7;
                 max-length = 25;
+            };
+            "sway/window" = {
+                align = 0;
+                min-length = 30;
+                max-length = 30;
+            };
+            clock = {
+                format = "{:%H:%M} ";
+            };
+            pulseaudio = {
+                format = "{volume}% {icon}";
+                format-muted = "{volume}% 󰸈";
+                format-icons = [
+                    ""
+                    ""
+                ];
+                align = 1;
+                min-length = 7;
             };
             cpu = {
                 format = "{usage:3}% ";
@@ -77,7 +86,7 @@
                 min-length = 8;
             };
             battery = {
-                format = "{capacity:3}% {icon}  ";
+                format = "{capacity:3}% {icon} ";
                 format-icons = [
                     ""
                     ""
@@ -90,7 +99,7 @@
                     critical = 10;
                 };
                 align = 1;
-                min-length = 9;
+                min-length = 7;
             };
         };
 
@@ -102,7 +111,7 @@
         style = ''
             * {
               font-family: "JetBrainsMono Nerd Font";
-              font-size: 12px;
+              font-size: 13px;
             }
 
             window#waybar {
@@ -133,27 +142,35 @@
               color: @text;
             }
             #workspaces button.focused {
-              background: @blue;
+              background: @lavender;
               color: @base;
             }
 
-            #clock, #pulseaudio, #network, #cpu, #memory, #temperature #battery {
-              padding: 0 7px;
+            #bluetooth, #network, #window, #clock, #pulseaudio, #cpu, #memory, #temperature, #battery {
+              padding: 0 12px;
               background: @base;
             }
             #battery.warning { color: @peach; }
             #battery.critical { color: @red; }
 
-            #window {
-              color: @sapphire
+            #mode {
+              border: 2px solid @red;
+              border-radius: 0;
+              color: @blue;
             }
-            #clock {
-              color: @sky;
-            }
-            #pulseaudio {
-              color: @teal;
+            #bluetooth {
+              color: @blue;
             }
             #network {
+              color: @sapphire;
+            }
+            #window {
+              color: @sky;
+            }
+            #clock {
+              color: @teal;
+            }
+            #pulseaudio {
               color: @green;
             }
             #cpu {
