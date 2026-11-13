@@ -10,6 +10,7 @@
         nload # for network speeds
         bluetuith # bluetooth
         python314
+        kdePackages.okular # pdf
     ];
 
     catppuccin = {
