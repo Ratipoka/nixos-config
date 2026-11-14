@@ -60,7 +60,7 @@ in
 
         config = {
             modifier = "Mod4";
-            terminal = "ghostty";
+            terminal = "kitty";
             menu = "fuzzel";
             focus.wrapping = "yes"; # sway default; Home Manager would set "no"
             defaultWorkspace = "workspace number 1";

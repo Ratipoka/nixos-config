@@ -65,7 +65,7 @@
     };
 
     environment.systemPackages = with pkgs; [
-        ghostty
+        kitty
         helix
         nil
         powertop

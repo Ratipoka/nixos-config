@@ -7,9 +7,9 @@
     home.packages = with pkgs; [
         ripgrep
         fd
+        python314
         nload # for network speeds
         bluetuith # bluetooth
-        python314
     ];
 
     catppuccin = {
@@ -17,10 +17,13 @@
         flavor = "frappe";
     };
 
-    programs.ghostty = {
+    programs.kitty = {
         enable = true;
         settings = {
-            font-size = 13;
+            cursor_blink_interval = 0;
+            confirm_os_window_close = 0;
+            enable_audio_bell = false;
+            scrollback_lines = 10000;
         };
     };
 
@@ -35,9 +38,7 @@
     };
 
     programs.fuzzel.enable = true;
-
-    programs.zathura.enable = true;
-    catppuccin.zathura.enable = false;
+    services.mako.enable = true;
 
     programs.swayimg = {
         enable = true;
@@ -50,7 +51,8 @@
         };
     };
 
-    services.mako.enable = true;
+    programs.zathura.enable = true;
+    catppuccin.zathura.enable = false;
 
     # Defaults
     xdg.mimeApps = {
