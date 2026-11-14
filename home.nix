@@ -10,6 +10,17 @@
         python314
         nload # for network speeds
         bluetuith # bluetooth
+
+        # nighlight
+        pkgs.gammastep
+        (pkgs.writeShellScriptBin "nightlight" ''
+            ${pkgs.procps}/bin/pkill -f 'gammastep.* -O' 2>/dev/null
+            case "$1" in
+              on)  ${pkgs.util-linux}/bin/setsid -f ${pkgs.gammastep}/bin/gammastep -O "''${2:-3500}" >/dev/null 2>&1 ;;
+              off) ;;
+              *)   echo "usage: nightlight on [temperature] | off"; exit 1 ;;
+            esac
+        '')
     ];
 
     catppuccin = {
