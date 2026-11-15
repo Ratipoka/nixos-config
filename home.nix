@@ -16,16 +16,26 @@
         (pkgs.writeShellScriptBin "nightlight" ''
             ${pkgs.procps}/bin/pkill -f 'gammastep.* -O' 2>/dev/null
             case "$1" in
-              on)  ${pkgs.util-linux}/bin/setsid -f ${pkgs.gammastep}/bin/gammastep -O "''${2:-3500}" >/dev/null 2>&1 ;;
+              on)  ${pkgs.util-linux}/bin/setsid -f ${pkgs.gammastep}/bin/gammastep -O "''${2:-3000}" >/dev/null 2>&1 ;;
               off) ;;
               *)   echo "usage: nightlight on [temperature] | off"; exit 1 ;;
             esac
         '')
+
+        baobab # disk usage analyzer
+        libreoffice
     ];
 
     catppuccin = {
         enable = true;
         flavor = "frappe";
+    };
+
+    programs.fish = {
+        enable = true;
+        interactiveShellInit = ''
+            set -g fish_greeting   # disable the welcome message
+        '';
     };
 
     programs.kitty = {
@@ -36,6 +46,7 @@
             enable_audio_bell = false;
             scrollback_lines = 10000;
         };
+        shellIntegration.mode = "no-cursor";
     };
 
     programs.git = {
@@ -64,6 +75,8 @@
 
     programs.zathura.enable = true;
     catppuccin.zathura.enable = false;
+
+    programs.zoxide.enable = true;
 
     # Defaults
     xdg.mimeApps = {

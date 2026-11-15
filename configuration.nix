@@ -55,8 +55,10 @@
             "wheel"
             "networkmanager"
         ]; # wheel : ‘sudo’
+        shell = pkgs.fish;
     };
 
+    programs.fish.enable = true;
     programs.git.enable = true;
     programs.firefox.enable = true;
     programs.sway = {
@@ -79,6 +81,8 @@
         papirus-icon-theme
         slurp
         wl-clipboard
+        # for gdbus
+        glib
     ];
 
     fonts.packages = with pkgs; [
@@ -92,6 +96,28 @@
             command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --asterisks --cmd sway";
             user = "greeter";
         };
+    };
+
+    # prepare yazi file chooser
+    # not inside home-manager because apps didn't find it
+    xdg.portal = {
+        enable = true;
+        extraPortals = [
+            pkgs.xdg-desktop-portal-gtk
+            pkgs.xdg-desktop-portal-termfilechooser
+        ];
+        config.common = {
+            default = [ "gtk" ];
+            "org.freedesktop.impl.portal.FileChooser" = [ "termfilechooser" ];
+        };
+    };
+    environment.sessionVariables = {
+        GTK_USE_PORTAL = "1"; # GTK3 apps
+        GDK_DEBUG = "portals"; # GTK4 apps
+        QT_QPA_PLATFORMTHEME = "xdgdesktopportal"; # Qt apps
+    };
+    xdg.portal.config.sway = {
+        "org.freedesktop.impl.portal.FileChooser" = [ "termfilechooser" ];
     };
 
     # Enable the OpenSSH daemon.

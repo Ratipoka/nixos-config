@@ -29,9 +29,10 @@ in
 
     programs.helix = {
         enable = true;
-        extraPackages = [
-            pkgs.nil
-            pkgs.nixfmt
+        defaultEditor = true;
+        extraPackages = with pkgs; [
+            nil
+            nixfmt
         ];
 
         settings = {
