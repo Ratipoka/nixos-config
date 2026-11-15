@@ -79,6 +79,9 @@ in
                     ];
                 }
                 {
+                    name = "typst";
+                }
+                {
                     name = "markdown";
                     text-width = 80;
                     soft-wrap = {
@@ -118,6 +121,9 @@ in
                 basedpyright = {
                     command = "basedpyright-langserver";
                     args = [ "--stdio" ];
+                };
+                language-server.tinymist.config = {
+                    exportPdf = "onSave";
                 };
             };
         };
