@@ -37,6 +37,7 @@ in
             ruff
             basedpyright
             superhtml
+            tinymist
         ];
 
         settings = {
@@ -122,8 +123,9 @@ in
                     command = "basedpyright-langserver";
                     args = [ "--stdio" ];
                 };
-                language-server.tinymist.config = {
-                    exportPdf = "onSave";
+                tinymist = {
+                    command = "tinymist";
+                    config.exportPdf = "onSave";
                 };
             };
         };
