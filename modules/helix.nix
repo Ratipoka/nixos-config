@@ -31,8 +31,12 @@ in
         enable = true;
         defaultEditor = true;
         extraPackages = with pkgs; [
+            # not rust-analyzer because using flakes for rust projects
             nil
             nixfmt
+            ruff
+            basedpyright
+            superhtml
         ];
 
         settings = {
@@ -57,10 +61,6 @@ in
         };
 
         languages = {
-            language-server.nil.config.nil.formatting.command = [
-                "nixfmt"
-                "--indent=4"
-            ];
             language = [
                 {
                     name = "nix";
@@ -70,7 +70,56 @@ in
                         unit = "    ";
                     };
                 }
+                {
+                    name = "rust";
+                    auto-format = true;
+                    roots = [
+                        "Cargo.toml"
+                        "Cargo.lock"
+                    ];
+                }
+                {
+                    name = "markdown";
+                    text-width = 80;
+                    soft-wrap = {
+                        enable = true;
+                        wrap-at-text-width = true;
+                    };
+                }
+                {
+                    name = "python";
+                    language-servers = [
+                        "basedpyright"
+                        "ruff"
+                    ];
+                    auto-format = true;
+                }
+                {
+                    name = "html";
+                    language-servers = [ "superhtml" ];
+                    auto-format = true;
+                    indent = {
+                        tab-width = 4;
+                        unit = "    ";
+                    };
+                }
             ];
+
+            language-server = {
+                nil.config.nil.formatting.command = [
+                    "nixfmt"
+                    "--indent=4"
+                ];
+                rust-analyzer.config.check.command = "clippy";
+                ruff = {
+                    command = "ruff";
+                    args = [ "server" ];
+                };
+                basedpyright = {
+                    command = "basedpyright-langserver";
+                    args = [ "--stdio" ];
+                };
+            };
         };
 
         themes.comments_pop = {
