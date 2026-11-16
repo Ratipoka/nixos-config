@@ -25,6 +25,7 @@
         baobab # disk usage analyzer
         libreoffice
         typst
+        musescore
     ];
 
     catppuccin = {
