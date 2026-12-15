@@ -1,4 +1,9 @@
-{ pkgs, lib, ... }:
+{
+    inputs,
+    pkgs,
+    lib,
+    ...
+}:
 {
     imports = [
         ./modules
@@ -28,6 +33,9 @@
         musescore
         discord
         signal-desktop
+
+        inputs.mistral-vibe.packages.${pkgs.stdenv.hostPlatform.system}.default
+        claude-code
     ];
 
     catppuccin = {

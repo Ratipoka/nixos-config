@@ -11,6 +11,7 @@
             url = "github:catppuccin/nix/release-26.05";
             inputs.nixpkgs.follows = "nixpkgs";
         };
+        mistral-vibe.url = "github:mistralai/mistral-vibe";
     };
 
     outputs =
@@ -25,6 +26,7 @@
                         home-manager.useGlobalPkgs = true;
                         home-manager.useUserPackages = true;
                         home-manager.backupFileExtension = "backup";
+                        home-manager.extraSpecialArgs = { inherit inputs; };
                         home-manager.users.lice = {
                             imports = [
                                 ./home.nix
