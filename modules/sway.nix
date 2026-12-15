@@ -45,6 +45,7 @@ let
 in
 {
 
+    home.pointerCursor.enable = true;
     home.pointerCursor = {
         name = "Adwaita";
         package = pkgs.adwaita-icon-theme;

@@ -40,6 +40,7 @@
 
     catppuccin = {
         enable = true;
+        autoEnable = true;
         flavor = "frappe";
     };
 
@@ -80,13 +81,15 @@
 
     programs.swayimg = {
         enable = true;
-        settings = {
-            list.all = "yes";
-            "keys.viewer" = {
-                h = "next_file";
-                l = "prev_file";
-            };
-        };
+        initLua = ''
+            swayimg.imagelist.adjacent = true
+            swayimg.viewer.on_key("h", function()
+              swayimg.viewer.open("next")
+            end)
+            swayimg.viewer.on_key("l", function()
+              swayimg.viewer.open("prev")
+            end)
+        '';
     };
 
     programs.zathura.enable = true;
