@@ -86,7 +86,7 @@
                 min-length = 8;
             };
             battery = {
-                format = "{capacity:3}% {icon} ";
+                format = "{capacity:3}% {icon}";
                 format-icons = [
                     ""
                     ""
@@ -102,11 +102,6 @@
                 min-length = 7;
             };
         };
-
-        # #workspaces button {
-        #   padding: 0 8px;
-        #   color: @subtext0;
-        # }
 
         style = ''
             * {
@@ -126,9 +121,9 @@
             }
             #workspaces button {
               min-width: 0;
-              padding: 2 6px;
+              padding: 2px 6px;
               border: none;
-              border-radius: 4;
+              border-radius: 4px;
               box-shadow: none;
               text-shadow: none;
               background: @base;
