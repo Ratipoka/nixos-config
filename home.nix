@@ -31,11 +31,27 @@
         libreoffice
         typst
         musescore
-        discord
         signal-desktop
+        lean4
 
         inputs.mistral-vibe.packages.${pkgs.stdenv.hostPlatform.system}.default
         claude-code
+
+        # because discord alone has a bug, that is fixed now, but not in 26.11
+        # see https://github.com/NixOS/nixpkgs/pull/596428
+        (pkgs.discord.override {
+            unwrappedDiscord = pkgs.discord.unwrappedDiscord.overrideAttrs (old: {
+                nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.jq ];
+                postInstall = (old.postInstall or "") + ''
+                    for app in $out/opt/*/; do
+                      jq --arg root "''${app}modules" \
+                        '. + { disableUpdater: true, localModulesRoot: $root }' \
+                        "$app/resources/build_info.json" > build_info.json
+                      install -m444 build_info.json "$app/resources/build_info.json"
+                    done
+                '';
+            });
+        })
     ];
 
     catppuccin = {
