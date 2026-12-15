@@ -26,6 +26,8 @@
         libreoffice
         typst
         musescore
+        discord
+        signal-desktop
     ];
 
     catppuccin = {
