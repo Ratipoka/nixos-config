@@ -24,7 +24,11 @@ in
     home.packages = with pkgs; [
         ripgrep
         fd
-        python314
+        (python314.withPackages (ps: [
+            # for cat eduroam
+            ps.dbus-python
+            ps.cryptography
+        ]))
         nload # for network speeds
         bluetuith # bluetooth
 
