@@ -107,6 +107,11 @@ in
                         unit = "    ";
                     };
                 }
+                {
+                    name = "lean";
+                    language-servers = [ "lean" ];
+                    auto-format = true;
+                }
             ];
 
             language-server = {
@@ -126,6 +131,15 @@ in
                 tinymist = {
                     command = "tinymist";
                     config.exportPdf = "onSave";
+                };
+                lean = {
+                    command = "lean-helix-view";
+                    args = [
+                        "proxy"
+                        "--"
+                        "lake"
+                        "serve"
+                    ];
                 };
             };
         };

@@ -4,6 +4,18 @@
     lib,
     ...
 }:
+let
+    # TODO: PR to fix this upstream
+    system = "x86_64-linux";
+    lean-helix-view = inputs.lean-helix-view.packages.${system}.default.overrideAttrs (old: {
+        cargoDeps = pkgs.rustPlatform.importCargoLock {
+            lockFile = inputs.lean-helix-view + "/Cargo.lock";
+            outputHashes = {
+                "tree-sitter-lean-0.2.0" = "sha256-y7KpMnnv8NuUXC9EiqwwflDHMYwXtR0voLfDpdN7614";
+            };
+        };
+    });
+in
 {
     imports = [
         ./modules
@@ -27,12 +39,14 @@
             esac
         '')
 
+        lean4
+        lean-helix-view # lean integration for helix
+
         baobab # disk usage analyzer
         libreoffice
         typst
         musescore
         signal-desktop
-        lean4
 
         inputs.mistral-vibe.packages.${pkgs.stdenv.hostPlatform.system}.default
         claude-code
