@@ -17,7 +17,6 @@
             ps.dbus-python
             ps.cryptography
         ]))
-        nload # for network speeds
         bluetuith # bluetooth
 
         # nighlight
