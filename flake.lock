@@ -36,24 +36,6 @@
         "type": "github"
       }
     },
-    "flake-utils": {
-      "inputs": {
-        "systems": "systems"
-      },
-      "locked": {
-        "lastModified": 1731533236,
-        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "type": "github"
-      }
-    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -72,28 +54,6 @@
         "owner": "nix-community",
         "ref": "release-26.11",
         "repo": "home-manager",
-        "type": "github"
-      }
-    },
-    "lean-helix-view": {
-      "inputs": {
-        "flake-utils": "flake-utils",
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1791743032,
-        "narHash": "sha256-aVi1ezATQmJw2y5fHmruIlvdet1WOChqNxDTELz9M6g=",
-        "owner": "wyattgill9",
-        "repo": "lean-helix-view",
-        "rev": "166ca63f5ce6f96706b8b3699b77b284c8ea66e4",
-        "type": "github"
-      },
-      "original": {
-        "owner": "wyattgill9",
-        "repo": "lean-helix-view",
-        "rev": "166ca63f5ce6f96706b8b3699b77b284c8ea66e4",
         "type": "github"
       }
     },
@@ -191,24 +151,8 @@
       "inputs": {
         "catppuccin": "catppuccin",
         "home-manager": "home-manager",
-        "lean-helix-view": "lean-helix-view",
         "mistral-vibe": "mistral-vibe",
         "nixpkgs": "nixpkgs"
-      }
-    },
-    "systems": {
-      "locked": {
-        "lastModified": 1681028828,
-        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
-        "owner": "nix-systems",
-        "repo": "default",
-        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-systems",
-        "repo": "default",
-        "type": "github"
       }
     },
     "uv2nix": {

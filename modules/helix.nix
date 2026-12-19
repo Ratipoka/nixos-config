@@ -109,7 +109,7 @@ in
                 }
                 {
                     name = "lean";
-                    language-servers = [ "lean" ];
+                    language-servers = [ "lake" ];
                     auto-format = true;
                 }
             ];
@@ -132,14 +132,9 @@ in
                     command = "tinymist";
                     config.exportPdf = "onSave";
                 };
-                lean = {
-                    command = "lean-helix-view";
-                    args = [
-                        "proxy"
-                        "--"
-                        "lake"
-                        "serve"
-                    ];
+                lake = {
+                    command = "lake";
+                    args = [ "serve" ];
                 };
             };
         };

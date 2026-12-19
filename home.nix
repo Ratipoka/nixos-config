@@ -4,18 +4,6 @@
     lib,
     ...
 }:
-let
-    # TODO: PR to fix this upstream
-    system = "x86_64-linux";
-    lean-helix-view = inputs.lean-helix-view.packages.${system}.default.overrideAttrs (old: {
-        cargoDeps = pkgs.rustPlatform.importCargoLock {
-            lockFile = inputs.lean-helix-view + "/Cargo.lock";
-            outputHashes = {
-                "tree-sitter-lean-0.2.0" = "sha256-y7KpMnnv8NuUXC9EiqwwflDHMYwXtR0voLfDpdN7614";
-            };
-        };
-    });
-in
 {
     imports = [
         ./modules
@@ -43,12 +31,11 @@ in
             esac
         '')
 
+        typst
         lean4
-        lean-helix-view # lean integration for helix
 
         baobab # disk usage analyzer
         libreoffice
-        typst
         musescore
         signal-desktop
 
@@ -130,6 +117,15 @@ in
     catppuccin.zathura.enable = false;
 
     programs.zoxide.enable = true;
+
+    # using vscodium for lean, because helix's lean integration is quite poor
+    # I tried lean-helix-view but I was missing \alpha -> α
+    programs.vscodium = {
+        enable = true;
+        profiles.default.extensions = with pkgs.vscode-extensions; [
+            leanprover.lean4
+        ];
+    };
 
     # Defaults
     xdg.mimeApps = {
