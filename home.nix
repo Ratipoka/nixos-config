@@ -118,6 +118,12 @@
 
     programs.zoxide.enable = true;
 
+    # restic ignore patterns
+    xdg.configFile."restic/excludes.txt".text = ''
+        .venv
+        target
+    '';
+
     # using vscodium for lean, because helix's lean integration is quite poor
     # I tried lean-helix-view but I was missing \alpha -> α
     programs.vscodium = {
