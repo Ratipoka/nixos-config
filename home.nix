@@ -18,6 +18,7 @@
             ps.cryptography
         ]))
         bluetuith # bluetooth
+        restic # backups
 
         # nighlight
         pkgs.gammastep
