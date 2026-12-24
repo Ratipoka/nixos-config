@@ -18,6 +18,7 @@
             ps.cryptography
         ]))
         bluetuith # bluetooth
+        syncthing
         restic # backups
 
         # nighlight
