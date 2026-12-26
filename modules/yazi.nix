@@ -8,7 +8,14 @@ let
     tfc = pkgs.xdg-desktop-portal-termfilechooser;
 in
 {
-    programs.yazi.enable = true;
+    programs.yazi = {
+        enable = true;
+        initLua = ''
+            require("zoxide"):setup {
+                update_db = true,
+            }
+        '';
+    };
 
     # file chooser
     xdg.configFile."xdg-desktop-portal-termfilechooser/config".text = ''
