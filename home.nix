@@ -135,6 +135,25 @@
     };
 
     # Defaults
+
+    # custom MIME type for lean files, without it :
+    # ❯ xdg-mime query filetype test.lean
+    # text/plain
+    xdg.dataFile."mime/packages/lean.xml".text = ''
+        <?xml version="1.0" encoding="utf-8"?>
+        <mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+          <mime-type type="text/x-lean">
+            <comment>Lean source code</comment>
+            <sub-class-of type="text/plain"/>
+            <glob pattern="*.lean" weight="60"/>
+          </mime-type>
+        </mime-info>
+    '';
+    # to actually apply the change
+    home.activation.updateMimeDatabase = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        run ${pkgs.shared-mime-info}/bin/update-mime-database $HOME/.local/share/mime
+    '';
+
     xdg.mimeApps = {
         enable = true;
         defaultApplications =
@@ -159,6 +178,7 @@
             ] (_: "firefox.desktop")
             // {
                 "application/pdf" = "org.pwmt.zathura.desktop";
+                "text/x-lean" = "codium.desktop";
             };
     };
 
